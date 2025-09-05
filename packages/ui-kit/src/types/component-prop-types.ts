@@ -1,10 +1,7 @@
-import { type PropsWithChildren } from 'react';
+import { type JSX, type PropsWithChildren } from 'react';
 
-// P = component props, E = element type,
-export type BaseComponentPropsType<E> = React.HTMLAttributes<E> & {
-  ref?: React.RefObject<E>;
-};
+export type ComponentPropsWithChildren<Tag extends keyof JSX.IntrinsicElements, P = object> = PropsWithChildren<P> &
+  JSX.IntrinsicElements[Tag];
 
-export type ComponentPropsWithChildren<P, E> = PropsWithChildren<P> & BaseComponentPropsType<E>;
-
-export type ComponentPropsWithoutChildren<P, E> = P & BaseComponentPropsType<E>;
+export type ComponentPropsWithoutChildren<Tag extends keyof JSX.IntrinsicElements, P = object> = P &
+  Omit<JSX.IntrinsicElements[Tag], 'children'>;

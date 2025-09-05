@@ -29,60 +29,30 @@ export default function generator(plop: PlopTypes.NodePlopAPI): void {
   });
 
   plop.setHelper('getComponentType', (hasChildren: boolean, hasVariant: boolean, htmlElement: string, componentName: string) => {
-    const elementType = plop.getHelper('getRefType')(htmlElement);
     const componentPropsType = capitalize(componentName) + 'PropsType';
     const componentVariants = capitalize(componentName) + 'Variants';
 
     if (hasChildren && hasVariant) {
-      return `ComponentPropsWithChildren<${componentPropsType}, ${elementType}> & ${componentVariants}`;
+      return `ComponentPropsWithChildren<'${htmlElement}', ${componentVariants} & ${componentPropsType}>`;
     }
     if (hasChildren) {
-      return `ComponentPropsWithChildren<${componentPropsType}, ${elementType}>`;
+      return `ComponentPropsWithChildren<'${htmlElement}', ${componentPropsType}>`;
     }
     if (hasVariant) {
-      return `ComponentPropsWithoutChildren<${componentPropsType}, ${elementType}> & ${componentVariants}`;
+      return `ComponentPropsWithoutChildren<'${htmlElement}', ${componentVariants} & ${componentPropsType}>`;
     }
-    return `ComponentPropsWithoutChildren<${componentPropsType}, ${elementType}>`;
+
+    return `ComponentPropsWithoutChildren<'${htmlElement}', ${componentPropsType}>`;
   });
 
-  plop.setHelper('getRefType', (htmlElement: string) => {
-    const refTypes: Record<string, string> = {
-      button: 'HTMLButtonElement',
-      div: 'HTMLDivElement',
-      input: 'HTMLInputElement',
-      form: 'HTMLFormElement',
-      section: 'HTMLElement',
-      article: 'HTMLElement',
-      header: 'HTMLElement',
-      footer: 'HTMLElement',
-      main: 'HTMLElement',
-      nav: 'HTMLElement',
-      aside: 'HTMLElement',
-      p: 'HTMLParagraphElement',
-      h1: 'HTMLHeadingElement',
-      h2: 'HTMLHeadingElement',
-      h3: 'HTMLHeadingElement',
-      h4: 'HTMLHeadingElement',
-      h5: 'HTMLHeadingElement',
-      h6: 'HTMLHeadingElement',
-      a: 'HTMLAnchorElement',
-      img: 'HTMLImageElement',
-      ul: 'HTMLUListElement',
-      ol: 'HTMLOListElement',
-      li: 'HTMLLIElement',
-      table: 'HTMLTableElement',
-      tr: 'HTMLTableRowElement',
-      td: 'HTMLTableCellElement',
-      th: 'HTMLTableCellElement',
-      textarea: 'HTMLTextAreaElement',
-      select: 'HTMLSelectElement',
-      option: 'HTMLOptionElement',
-      label: 'HTMLLabelElement',
-      fieldset: 'HTMLFieldSetElement',
-      legend: 'HTMLLegendElement',
-    };
+  plop.setHelper('getName', (componentName: string) => {
+    if (!componentName) return componentName;
+    if (!componentName.includes('-')) return componentName;
 
-    return refTypes[htmlElement] || 'HTMLElement';
+    return componentName
+      .split('-')
+      .map((part, index) => (index === 0 ? part : part.charAt(0).toUpperCase() + part.slice(1)))
+      .join('');
   });
 
   plop.setGenerator('component', {
@@ -91,7 +61,7 @@ export default function generator(plop: PlopTypes.NodePlopAPI): void {
       {
         type: 'input',
         name: 'componentName',
-        message: 'What is the name of the new component to create?',
+        message: 'What kind of component do you want to create? Ex: submit-button, modal, etc.',
         validate: (input: string) => {
           if (input.includes('.')) {
             return 'component name cannot include an extension';

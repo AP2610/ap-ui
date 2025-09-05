@@ -12,7 +12,7 @@ import { type ComponentPropsWithoutChildren } from '../../types/component-prop-t
 {{/if}}
 {{#if hasVariant}}
 
-const {{componentName}}Variants = tv({
+const {{getName componentName}}Variants = tv({
   base: '',
   variants: {
     variant: {
@@ -32,22 +32,22 @@ const {{componentName}}Variants = tv({
 
 {{/if}}
 {{#if hasVariant}}
-type {{pascalCase componentName}}Variants = VariantProps<typeof {{componentName}}Variants>;
+type {{pascalCase (getName componentName)}}Variants = VariantProps<typeof {{getName componentName}}Variants>;
 
 {{/if}}
-type {{pascalCase componentName}}PropsType = {
+type {{pascalCase (getName componentName)}}PropsType = {
   // Add other props here
 }
 
-export type {{pascalCase componentName}}Props = {{{getComponentType hasChildren hasVariant htmlElement componentName}}};
+export type {{pascalCase (getName componentName)}}Props = {{{getComponentType hasChildren hasVariant htmlElement (getName componentName)}}};
 
-export const {{pascalCase componentName}} = ({{getComponentProps hasChildren hasVariant}}: {{pascalCase componentName}}Props) => {
+export const {{pascalCase (getName componentName)}} = ({{getComponentProps hasChildren hasVariant}}: {{pascalCase (getName componentName)}}Props) => {
   {{#if stateful}}
   const [state, setState] = useState(0);
 
   {{/if}}
   return (
-    <{{htmlElement}} className={{getClassName hasVariant hasSize componentName}} ref={ref} {...props}>
+    <{{htmlElement}} className={{getClassName hasVariant hasSize (getName componentName)}} ref={ref} {...props}>
       {{#if hasChildren}}
       {children}
       {{else}}
