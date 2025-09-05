@@ -2,14 +2,12 @@
   --color-*: initial;
 
   /* Colors */
+  --color-orange: rgba(235, 94, 40, 1);
   --color-purple: rgba(93, 63, 211, 1);
-  --color-red: rgba(210, 43, 43);
-  --color-dark-gray: rgba(96, 107, 108, 1);
-  --color-blue-gray: rgba(173, 194, 195, 1);
-  --color-blue-black: rgba(24, 30, 31, 1);
-  --color-black: rgba(20, 20, 20, 1);
-  --color-white: rgba(250, 250, 250, 1);
-  --color-light-gray: rgba(201, 206, 214, 1);
+  --color-black: rgba(37, 36, 34, 1);
+  --color-dark-gray: rgba(64, 61, 57, 1);
+  --color-light-gray: rgba(204, 197, 185, 1);
+  --color-cream: rgba(255, 252, 242, 1);
 
   /* Font Sizes - tiny, small, medium, large, huge */
 
@@ -17,10 +15,13 @@
 }
 
 @theme inline {
-  --color-primary: var(--ap-color-purple);
-  --color-secondary: var(--color-dark-gray);
-  --color-tertiary: var(--color-blue-gray);
+  --color-foreground: var(--ap-color-cream);
+  --color-background: var(--ap-color-black);
 
-  --color-background: var(--color-black);
-  --color-foreground: var(--color-white);
+  --color-primary: var(--ap-color-dark-gray);
+  --color-secondary: var(--ap-color-light-gray);
+  --color-tertiary: var(--ap-color-cream);
+
+  --color-accent-orange: var(--ap-color-orange);
+  --color-accent-purple: var(--ap-color-purple);
 }

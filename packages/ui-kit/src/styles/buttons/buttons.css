@@ -1,0 +1,9 @@
+@layer components {
+  .btn {
+    @apply ap:flex ap:min-h-[44px] ap:min-w-[44px] ap:cursor-pointer ap:items-center ap:justify-center ap:rounded-md ap:px-4 ap:py-2 ap:text-center ap:font-sans ap:font-medium ap:transition-all ap:duration-300 ap:disabled:bg-black ap:disabled:opacity-50;
+
+    &-primary {
+      @apply ap:bg-primary;
+    }
+  }
+}

@@ -1,6 +1,7 @@
 @layer theme, components, utilities;
 
-@import "tailwindcss/theme.css" layer(theme) prefix(ap);
-@import "tailwindcss/utilities.css" layer(utilities) prefix(ap);
+@import 'tailwindcss/theme.css' layer(theme) prefix(ap);
+@import 'tailwindcss/utilities.css' layer(utilities) prefix(ap);
 
-@import "./theme.css";
+@import './theme.css';
+@import './buttons/buttons.css';
