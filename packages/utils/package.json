@@ -16,7 +16,7 @@
     "dist"
   ],
   "scripts": {
-    "dev": "tsup --watch",
+    "dev": "tsup src/**/*.ts src/**/**/*.ts --format esm --dts --clean --watch",
     "build": "tsup src/**/*.ts src/**/**/*.ts --format esm --dts --clean",
     "test": "jest",
     "test:watch": "jest --watch",
