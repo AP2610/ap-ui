@@ -8,6 +8,7 @@ const prettierConfig = {
   jsxSingleQuote: false,
   arrowParens: 'always',
   plugins: ['prettier-plugin-tailwindcss'],
+  tailwindFunctions: ['tv']
 };
 
 export default prettierConfig;
