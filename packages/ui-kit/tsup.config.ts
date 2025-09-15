@@ -23,9 +23,11 @@ export default defineConfig((options) => ({
   entry: entries,
   external: ['react', 'react-dom', 'motion'],
   noExternal: ['@ap/utils'],
-  format: ['esm'],
+  banner: { js: '"use client";' },
+  format: ['esm', 'cjs'],
   minify: !options.watch,
   outDir: 'dist',
   sourcemap: true,
   splitting: true,
+  ...options,
 }));
