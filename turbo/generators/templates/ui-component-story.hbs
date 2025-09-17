@@ -1,13 +1,13 @@
 import { Meta, StoryObj } from '@storybook/react';
-import {{pascalCase componentName}} from '@ap/ui-kit';
+import {{pascalCase (getBaseName componentName)}} from '@ap/ui-kit';
 
-const meta: Meta<typeof {{pascalCase componentName}}> = {
+const meta: Meta<typeof {{pascalCase (getBaseName componentName)}}> = {
   title: '{{pascalCase componentName}}',
-  component: {{pascalCase componentName}},
+  component: {{pascalCase (getBaseName componentName)}},
 };
 
 export default meta;
 
-type Story = StoryObj<typeof {{pascalCase componentName}}>;
+type Story = StoryObj<typeof {{pascalCase (getBaseName componentName)}}>;
 
 export const Default: Story = {};

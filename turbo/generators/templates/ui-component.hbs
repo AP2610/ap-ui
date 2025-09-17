@@ -6,13 +6,13 @@ import { useState } from 'react';
 import { tv, type VariantProps } from 'tailwind-variants';
 {{/if}}
 {{#if hasChildren}}
-import { type ComponentPropsWithChildren } from '../../types/component-prop-types';
+import { type ComponentPropsWithChildren } from '{{ getTypesImportPath componentName }}';
 {{else}}
-import { type ComponentPropsWithoutChildren } from '../../types/component-prop-types';
+import { type ComponentPropsWithoutChildren } from '{{ getTypesImportPath componentName }}';
 {{/if}}
 {{#if hasVariant}}
 
-const {{getName componentName}}Variants = tv({
+const {{getName (getBaseName componentName)}}Variants = tv({
   base: '',
   variants: {
     variant: {
@@ -32,26 +32,26 @@ const {{getName componentName}}Variants = tv({
 
 {{/if}}
 {{#if hasVariant}}
-type {{pascalCase (getName componentName)}}Variants = VariantProps<typeof {{getName componentName}}Variants>;
+type {{pascalCase (getName (getBaseName componentName))}}Variants = VariantProps<typeof {{getName (getBaseName componentName)}}Variants>;
 
 {{/if}}
-type {{pascalCase (getName componentName)}}PropsType = {
+type {{pascalCase (getName (getBaseName componentName))}}PropsType = {
   // Add other props here
 }
 
-export type {{pascalCase (getName componentName)}}Props = {{{getComponentType hasChildren hasVariant htmlElement (getName componentName)}}};
+export type {{pascalCase (getName (getBaseName componentName))}}Props = {{{getComponentType hasChildren hasVariant htmlElement (getName (getBaseName componentName))}}};
 
-export const {{pascalCase (getName componentName)}} = ({{getComponentProps hasChildren hasVariant}}: {{pascalCase (getName componentName)}}Props) => {
+export const {{pascalCase (getName (getBaseName componentName))}} = ({{getComponentProps hasChildren hasVariant}}: {{pascalCase (getName (getBaseName componentName))}}Props) => {
   {{#if stateful}}
   const [state, setState] = useState(0);
 
   {{/if}}
   return (
-    <{{htmlElement}} className={{getClassName hasVariant hasSize (getName componentName)}} ref={ref} {...props}>
+    <{{htmlElement}} className={{getClassName hasVariant hasSize (getName (getBaseName componentName))}} ref={ref} {...props}>
       {{#if hasChildren}}
       {children}
       {{else}}
-      {{{componentName}}}
+      {{{getBaseName componentName}}}
       {{/if}}
     </{{htmlElement}}>
   );
