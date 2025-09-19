@@ -4,4 +4,3 @@
 @import 'tailwindcss/utilities.css' layer(utilities) prefix(ap);
 
 @import './theme.css';
-@import './buttons/buttons.css';

@@ -12,6 +12,19 @@
   /* Font Sizes - tiny, small, medium, large, huge */
 
   /* radius -  */
+
+  /* Animations */
+  --animate-spin-ease: spin 1s ease infinite;
+  --animate-spin-linear: spin 1s linear infinite;
+
+  @keyframes spin {
+    0% {
+      roate: 0deg;
+    }
+    100% {
+      rotate: 360deg;
+    }
+  }
 }
 
 @theme inline {
@@ -22,6 +35,6 @@
   --color-secondary: var(--ap-color-light-gray);
   --color-tertiary: var(--ap-color-cream);
 
-  --color-accent-orange: var(--ap-color-orange);
-  --color-accent-purple: var(--ap-color-purple);
+  --color-accent-1: var(--ap-color-orange);
+  --color-accent-2: var(--ap-color-purple);
 }
