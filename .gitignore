@@ -41,6 +41,7 @@ yarn-error.log*
 .vscode
 
 # Documentation
+components-to-build.md
 ap_ui_kit_technical_specification_living_document.md
 ap_ui_kit_are.md
 ap_ui_kit_ts_patterns_utilities.md
