@@ -2,7 +2,7 @@ import { tv } from 'tailwind-variants';
 
 export const spinnerVariants = tv({
   slots: {
-    base: 'ap:inline-flex ap:items-center ap:justify-center ap:gap-3',
+    base: 'ap:inline-flex ap:items-center ap:justify-center',
     wrapper: 'ap:relative',
     circle1: 'ap:animate-spin-ease',
     circle2: 'ap:animate-spin-linear ap:border-dotted ap:opacity-75',
@@ -86,6 +86,11 @@ export const spinnerVariants = tv({
         base: 'ap:flex-col',
       },
     },
+    hasLabel: {
+      true: {
+        base: 'ap:gap-3',
+      },
+    },
   },
   compoundSlots: [
     {
@@ -96,7 +101,7 @@ export const spinnerVariants = tv({
   ],
   defaultVariants: {
     color: 'primary',
-    size: 'md',
+    size: 'sm',
     labelColor: 'foreground',
     labelPosition: 'inline',
   },

@@ -2,18 +2,19 @@ import { cn } from '@ap/utils/cn';
 import { type ComponentPropsWithChildren } from '../../types/component-prop-types';
 import { Spinner } from '../loaders/spinner';
 import { type SpinnerColor, type SpinnerSize } from '../loaders/spinner/types';
-import { type ButtonVariants, buttonVariants } from './tailwind-variants';
+import { type ButtonVariants, buttonVariants } from './button-variants';
+import { useMemo } from 'react';
 
 // TODO: Figure out a dark mode setup
 
 type ButtonPropsType = {
+  endContent?: React.ReactNode;
+  isIconOnlyButton?: boolean; // TODO: add variant for this case
   spinner?: React.ReactNode;
+  spinnerColor?: SpinnerColor;
   spinnerPosition?: 'start' | 'end';
   spinnerSize?: SpinnerSize;
-  spinnerColor?: SpinnerColor;
   startContent?: React.ReactNode;
-  endContent?: React.ReactNode;
-  isIconOnlyButton?: boolean;
 };
 
 export type ButtonProps = ComponentPropsWithChildren<'button', ButtonPropsType> & ButtonVariants;
@@ -44,8 +45,27 @@ export const Button = ({
   withShadow,
   ...props
 }: ButtonProps) => {
-  const classes = cn(
-    buttonVariants({
+  const classes = useMemo(
+    () =>
+      cn(
+        buttonVariants({
+          fullWidth,
+          glowColor,
+          isLoading,
+          radius,
+          shadowColor,
+          size,
+          tone,
+          variant,
+          withGlow,
+          withScaleOnActive,
+          withScaleOnHover,
+          withShadow,
+          class: className,
+        }),
+      ),
+    [
+      className,
       fullWidth,
       glowColor,
       isLoading,
@@ -58,8 +78,7 @@ export const Button = ({
       withScaleOnActive,
       withScaleOnHover,
       withShadow,
-      class: className,
-    }),
+    ],
   );
 
   return (

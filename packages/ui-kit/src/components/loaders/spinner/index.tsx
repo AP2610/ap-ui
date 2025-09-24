@@ -1,7 +1,7 @@
 import { type ComponentPropsWithoutChildren } from '../../../types/component-prop-types';
 import { cn } from '@ap/utils/cn';
 import { type SpinnerVariants } from './types';
-import { spinnerVariants } from './tailwind-variants';
+import { spinnerVariants } from './spinner-variants';
 
 type SpinnerPropsType = {
   wrapperClassName?: string;
@@ -32,6 +32,7 @@ export const Spinner = ({
     size,
     labelColor,
     labelPosition,
+    hasLabel: !!label,
   });
 
   return (

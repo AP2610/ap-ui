@@ -3,7 +3,7 @@ import { tv, VariantProps } from 'tailwind-variants';
 export const buttonVariants = tv({
   base: [
     // Layout
-    'ap:relative ap:inline-flex ap:min-h-[44px] ap:min-w-fit ap:items-center ap:justify-center ap:gap-2',
+    'ap:relative ap:inline-flex ap:min-h-[44px] ap:min-w-fit ap:items-center ap:justify-center',
     // Typography
     'ap:font-medium',
     'ap:py-2',
@@ -13,6 +13,8 @@ export const buttonVariants = tv({
     'ap:focus-visible:ring-2 ap:focus-visible:ring-accent-1 ap:focus-visible:ring-offset-2',
     // Disabled
     'ap:disabled:pointer-events-none ap:disabled:cursor-not-allowed ap:disabled:opacity-50',
+    // Reset native button styles so variants control borders/outline
+    'ap:appearance-none ap:border-0',
   ].join(' '),
   variants: {
     variant: {
@@ -69,7 +71,10 @@ export const buttonVariants = tv({
       dark: 'ap:before:shadow-light-gray',
     },
     isLoading: {
-      true: 'ap:pointer-events-none',
+      true: 'ap:pointer-events-none ap:gap-2',
+    },
+    isIconOnly: {
+      true: 'ap:p-2',
     },
   },
   compoundVariants: [
@@ -77,7 +82,7 @@ export const buttonVariants = tv({
     {
       variant: ['solid', 'bordered', 'ghost', 'soft'],
       withScaleOnHover: true,
-      class: 'ap:hover:scale-[1.05]',
+      class: 'ap:hover:scale-[1.02]',
     },
     // Solid
     {
@@ -219,6 +224,7 @@ export const buttonVariants = tv({
     withScaleOnActive: true,
     shadowColor: 'dark',
     glowColor: 'accent-1',
+    spinnerSize: 'sm',
   },
 });
 
