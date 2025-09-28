@@ -3,16 +3,13 @@ import { tv, VariantProps } from 'tailwind-variants';
 export const buttonVariants = tv({
   base: [
     // Layout
-    'ap:relative ap:inline-flex ap:min-h-[44px] ap:min-w-fit ap:items-center ap:justify-center',
+    'ap:relative ap:inline-flex ap:min-w-fit ap:items-center ap:justify-center',
     // Typography
     'ap:font-medium',
-    'ap:py-2',
     // Interaction
-    'ap:cursor-pointer ap:transition-all ap:duration-300 ap:select-none',
+    'ap:transform-gpu ap:cursor-pointer ap:transition-all ap:duration-300 ap:select-none',
     // a11y
     'ap:focus-visible:ring-2 ap:focus-visible:ring-accent-1 ap:focus-visible:ring-offset-2',
-    // Disabled
-    'ap:disabled:pointer-events-none ap:disabled:cursor-not-allowed ap:disabled:opacity-50',
     // Reset native button styles so variants control borders/outline
     'ap:appearance-none ap:border-0',
   ].join(' '),
@@ -40,10 +37,10 @@ export const buttonVariants = tv({
       full: 'ap:rounded-full',
     },
     size: {
-      sm: 'ap:px-3 ap:text-sm',
-      md: 'ap:px-6 ap:text-sm',
-      lg: 'ap:px-7 ap:text-base',
-      xl: 'ap:px-8 ap:text-base',
+      sm: 'ap:h-8 ap:gap-2 ap:px-3 ap:py-1 ap:text-sm',
+      md: 'ap:h-10 ap:gap-2 ap:px-4 ap:py-2 ap:text-base',
+      lg: 'ap:h-12 ap:gap-3 ap:px-6 ap:py-1 ap:text-lg',
+      xl: 'ap:h-14 ap:gap-4 ap:px-8 ap:py-1 ap:text-xl',
     },
     fullWidth: {
       true: 'ap:w-full',
@@ -52,8 +49,8 @@ export const buttonVariants = tv({
       true: 'ap:shadow-md ap:hover:shadow-lg',
     },
     shadowColor: {
-      dark: 'ap:shadow-dark-gray/70',
-      light: 'ap:shadow-light-gray',
+      dark: '',
+      light: '',
     },
     withScaleOnHover: {
       true: 'ap:hover:scale-[1.1]',
@@ -65,16 +62,22 @@ export const buttonVariants = tv({
       true: 'ap:before:absolute ap:before:inset-0 ap:before:h-full ap:before:w-full ap:before:rounded-[inherit] ap:before:bg-transparent ap:before:shadow-[0px_0px_100px_10px]',
     },
     glowColor: {
-      'accent-1': 'ap:before:shadow-accent-1',
-      'accent-2': 'ap:before:shadow-accent-2',
-      light: 'ap:before:shadow-dark-gray/60',
-      dark: 'ap:before:shadow-light-gray',
-    },
-    isLoading: {
-      true: 'ap:pointer-events-none ap:gap-2',
+      'accent-1': '',
+      'accent-2': '',
+      light: '',
+      dark: '',
     },
     isIconOnly: {
-      true: 'ap:p-2',
+      true: 'ap:!gap-0 ap:!p-0',
+    },
+    iconSize: {
+      sm: 'ap:w-8',
+      md: 'ap:w-10',
+      lg: 'ap:w-12',
+      xl: 'ap:w-14',
+    },
+    isDisabled: {
+      true: 'ap:pointer-events-none ap:opacity-50',
     },
   },
   compoundVariants: [
@@ -214,6 +217,38 @@ export const buttonVariants = tv({
       tone: 'accent-2',
       class: 'ap:text-accent-2',
     },
+    // Glow
+    {
+      withGlow: true,
+      glowColor: 'accent-1',
+      class: 'ap:before:shadow-accent-1',
+    },
+    {
+      withGlow: true,
+      glowColor: 'accent-2',
+      class: 'ap:before:shadow-accent-2',
+    },
+    {
+      withGlow: true,
+      glowColor: 'light',
+      class: 'ap:before:shadow-dark-gray/60',
+    },
+    {
+      withGlow: true,
+      glowColor: 'dark',
+      class: 'ap:before:shadow-light-gray',
+    },
+    // Shadow
+    {
+      withShadow: true,
+      shadowColor: 'dark',
+      class: 'ap:shadow-dark-gray/70',
+    },
+    {
+      withShadow: true,
+      shadowColor: 'light',
+      class: 'ap:shadow-light-gray',
+    },
   ],
   defaultVariants: {
     variant: 'solid',
@@ -222,9 +257,13 @@ export const buttonVariants = tv({
     radius: 'md',
     withScaleOnHover: true,
     withScaleOnActive: true,
+    withShadow: false,
     shadowColor: 'dark',
+    withGlow: false,
     glowColor: 'accent-1',
-    spinnerSize: 'sm',
+    fullWidth: false,
+    isDisabled: false,
+    isIconOnly: false,
   },
 });
 

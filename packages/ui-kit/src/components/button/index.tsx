@@ -9,7 +9,8 @@ import { useMemo } from 'react';
 
 type ButtonPropsType = {
   endContent?: React.ReactNode;
-  isIconOnlyButton?: boolean; // TODO: add variant for this case
+  isIconOnly?: boolean;
+  isLoading?: boolean;
   spinner?: React.ReactNode;
   spinnerColor?: SpinnerColor;
   spinnerPosition?: 'start' | 'end';
@@ -26,14 +27,13 @@ export const Button = ({
   endContent,
   fullWidth,
   glowColor,
-  isIconOnlyButton = false,
+  isIconOnly = false,
   isLoading,
   radius,
   ref,
   size,
   spinnerColor,
-  spinnerSize,
-  spinner = <Spinner size={spinnerSize} color={spinnerColor ? spinnerColor : 'current'} />,
+  spinner,
   spinnerPosition = 'start',
   startContent,
   shadowColor,
@@ -51,7 +51,9 @@ export const Button = ({
         buttonVariants({
           fullWidth,
           glowColor,
-          isLoading,
+          isDisabled: disabled || isLoading,
+          isIconOnly,
+          iconSize: isIconOnly ? size : undefined,
           radius,
           shadowColor,
           size,
@@ -69,6 +71,8 @@ export const Button = ({
       fullWidth,
       glowColor,
       isLoading,
+      isIconOnly,
+      disabled,
       radius,
       shadowColor,
       size,
@@ -81,12 +85,29 @@ export const Button = ({
     ],
   );
 
+  const spinnerSize = useMemo(() => {
+    switch (size) {
+      case 'sm':
+        return 'sm';
+      case 'md':
+        return 'md';
+      case 'lg':
+        return 'lg';
+      case 'xl':
+        return 'lg';
+      default:
+        return 'sm';
+    }
+  }, [size]);
+
+  const renderedSpinner = spinner || <Spinner color={spinnerColor ? spinnerColor : 'current'} size={spinnerSize} />;
+
   return (
     <button type={props.type ?? 'button'} disabled={disabled || isLoading} className={classes} ref={ref} {...props}>
       {startContent}
-      {isLoading && spinnerPosition === 'start' && spinner}
-      {isLoading && isIconOnlyButton ? null : children}
-      {isLoading && spinnerPosition === 'end' && spinner}
+      {isLoading && spinnerPosition === 'start' && renderedSpinner}
+      {isLoading && isIconOnly ? null : children}
+      {isLoading && spinnerPosition === 'end' && renderedSpinner}
       {endContent}
     </button>
   );

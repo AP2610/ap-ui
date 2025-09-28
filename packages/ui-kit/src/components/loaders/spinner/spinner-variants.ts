@@ -49,12 +49,6 @@ export const spinnerVariants = tv({
         labelSlot: 'ap:text-base',
       },
       lg: {
-        wrapper: 'ap:h-8 ap:w-8',
-        circle1: 'ap:border-3',
-        circle2: 'ap:border-3',
-        labelSlot: 'ap:text-lg',
-      },
-      xl: {
         wrapper: 'ap:h-10 ap:w-10',
         circle1: 'ap:border-3',
         circle2: 'ap:border-3',

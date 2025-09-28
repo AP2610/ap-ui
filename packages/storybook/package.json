@@ -10,9 +10,10 @@
     "lint": "eslint ./src/stories/**/*.{ts,tsx} --max-warnings 0"
   },
   "dependencies": {
+    "@ap/ui-kit": "*",
     "react": "^19.1.1",
     "react-dom": "^19.1.1",
-    "@ap/ui-kit": "*"
+    "react-icons": "^5.5.0"
   },
   "devDependencies": {
     "@ap/eslint-config": "*",
